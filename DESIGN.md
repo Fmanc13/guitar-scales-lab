@@ -142,7 +142,7 @@ Los tres primeros van en la `.toolbar` del mástil; el Patrón elige cajas o dia
 - Español rioplatense, segunda persona: "Hacé clic en cualquier punto", "Elegí una posición".
 - Sin marketing ni signos de admiración. Se explica el porqué musical en una frase.
 - Notación americana (`C D E F G A B`) y símbolos reales en los grados (`♭3`, `♯4`, `♭7`).
-- Intervalos en código `T`/`S` (`TTSTTT`; `T+S` para 1½ tono).
+- Intervalos en código `T`/`S` (`T T S T T T S`; `T+S` para 1½ tono; el último paso cierra la octava).
 
 ## 8. Hacer / No hacer
 

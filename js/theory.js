@@ -117,11 +117,12 @@ export function fretboard(scale, maxFret = 12) {
 }
 
 // Pentatonic boxes follow the full two-notes-per-string fingering, so the window is not a
-// fixed slice from the anchor: the b3/b7 shapes start below it. Offsets per scale degree
-// (1, b3, 4, 5, b7) / (1, 2, 3, 5, 6), as [start, end] relative to the 6th-string anchor.
+// fixed slice from the anchor: the b3, 4 and b7 shapes start below it. Offsets per scale
+// degree (1, b3, 4, 5, b7) / (1, 2, 3, 5, 6), as [start, end] relative to the 6th-string
+// anchor. The major table is the minor one shifted to the relative minor.
 const PENTA_BOXES = {
-  'pent-minor': [[0, 3], [-1, 2], [0, 3], [0, 3], [-2, 2]],
-  'pent-major': [[-1, 2], [0, 3], [0, 3], [-2, 2], [0, 3]],
+  'pent-minor': [[0, 3], [-1, 2], [-1, 3], [0, 3], [-1, 2]],
+  'pent-major': [[-1, 2], [-1, 3], [0, 3], [-1, 2], [0, 3]],
 };
 
 /**
@@ -139,11 +140,23 @@ export function positions(scale) {
     const note = byPc.get((lowMidi + fret) % 12);
     if (!note) continue;
     const [lo, hi] = boxes ? boxes[scale.notes.indexOf(note)] : [0, span];
+    const startFret = fret + lo;
+    const endFret = fret + hi;
+    // Only draw pentatonic boxes that really are two notes per string; an open-string
+    // anchor whose shape would start below the nut cannot be a 2NPS box, so omit it.
+    if (boxes) {
+      const count = (s) => {
+        let c = 0;
+        for (let f = startFret; f <= endFret; f++) if (byPc.has((s.midi + f) % 12)) c++;
+        return c;
+      };
+      if (startFret < 0 || !STRINGS.every((s) => count(s) === 2)) continue;
+    }
     out.push({
       index: out.length + 1,
       anchorFret: fret,
-      startFret: fret + lo,
-      endFret: fret + hi,
+      startFret,
+      endFret,
       anchorNote: note.name,
       anchorDegree: note.degree,
     });
@@ -182,6 +195,20 @@ export function diagonalShape(scale, { startFret = null, maxFret = null } = {}) 
     if (second != null) out.push({ stringIndex: si, fret: second, note: noteAt(second) });
   });
   return out;
+}
+
+/**
+ * Semitone steps between consecutive scale tones, including the closing step to the octave.
+ * Tokens carry their own separator so the template's join('') still prints "T T S ..." and
+ * "T+S" can never be read as three separate steps.
+ */
+export function intervalSteps(scale) {
+  return scale.notes.flatMap((n, i) => {
+    const next = i + 1 < scale.notes.length ? scale.notes[i + 1].semi : 12;
+    const d = next - n.semi;
+    const token = d === 1 ? 'S' : d === 2 ? 'T' : d === 3 ? 'T+S' : `${d}S`;
+    return i === 0 ? [token] : [' ', token];
+  });
 }
 
 /** Ascending/descending run from the tonic, two octaves, as MIDI numbers. */

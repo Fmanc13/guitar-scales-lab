@@ -1,5 +1,5 @@
 import {
-  SCALES, ROOTS_SHARP, STRINGS, buildScale, fretboard, positions, diagonalShape,
+  SCALES, ROOTS_SHARP, STRINGS, buildScale, fretboard, positions, diagonalShape, intervalSteps,
   scaleRun, backingChords, mtof, pretty,
 } from './theory.js';
 import { createGlideSelect } from './glide-select.js';
@@ -400,11 +400,8 @@ function renderLegend(scale) {
     <span class="chip"><i style="background:${n.color}"></i><b>${n.degree}</b> ${pretty(n.name)}</span>`);
   setHTML($('#legend'), parts.join(''));
   // Interval code: T = whole tone, S = semitone (T+S when the step is a tone and a half).
-  const steps = scale.notes.map((n, i) => {
-    if (i === 0) return null;
-    const d = n.semi - scale.notes[i - 1].semi;
-    return d === 1 ? 'S' : d === 2 ? 'T' : d === 3 ? 'T+S' : `${d}S`;
-  }).filter(Boolean);
+  // The formula closes on the octave; intervalSteps() carries the separators.
+  const steps = intervalSteps(scale);
   setHTML($('#formula'), `
     <p><b>${rootName()} ${scale.scale.name}</b> — grados: <code>${scale.notes.map((n) => n.degree).join(' ')}</code>
     &nbsp;·&nbsp; notas: <code>${scale.notes.map((n) => pretty(n.name)).join(' ')}</code>

@@ -13,7 +13,7 @@ Notación americana (`C D E F G A B`). Todo en un solo lugar: diagrama + sonido 
 ```bash
 npm install        # sólo jsdom, para los tests
 npm start          # http://localhost:5173
-npm test           # 22 checks: teoría, contrato HTML/JS y smoke test de UI
+npm test           # 24 checks: teoría, contrato HTML/JS y smoke test de UI
 ```
 
 No hay paso de build. Seis archivos + las fuentes, servidos tal cual:
@@ -43,11 +43,12 @@ correcta (`G# mayor` da `F##`, no `G`).
   El traste 0 no se dibuja como columna; las **cuerdas al aire de la escala** se marcan
   siempre con un círculo a la izquierda del traste 1 (las que no pertenecen a la escala
   conservan la letra de la cuerda).
-- **Todas las posiciones a la vez**: cada escala se puede tocar en 5-7 cajas (un box por nota
-  disponible en la 6ª cuerda) y se muestran todas juntas en **un solo mástil continuo**. El
+- **Todas las posiciones a la vez**: cada escala se puede tocar en 4-7 cajas (un box por nota
+  disponible en la 6ª cuerda; 7 en las diatónicas y modos, 4 o 5 en las pentatónicas) y se muestran todas juntas en **un solo mástil continuo**. El
   selector **Posición** elige una y la marca con un rectángulo de luz cálida, que en la caja
   abierta se extiende hasta envolver las cuerdas al aire. En la pentatónica la caja sigue la
-  digitación real de 2 notas por cuerda (no un ancho fijo), para no caer en trastes vacíos.
+  digitación real de 2 notas por cuerda (no un ancho fijo), para no caer en trastes vacíos; si
+  esa digitación arrancaría antes de la cejilla (p. ej. C# menor), esa caja no se dibuja.
 - **Patrón diagonal**: con el selector **Patrón** en «Diagonal 2 notas/cuerda» el mástil
   muestra el recorrido de 2 notas por cuerda subiendo un traste por cuerda, sin banda de
   posición. La posición elegida marca la nota de arranque en la 6ª cuerda.
@@ -64,4 +65,3 @@ correcta (`G# mayor` da `F##`, no `G`).
   (lecciones 11-24: intervalos, *Must Know Scales*, digitaciones, modos, pentatónicas, blues).
 - **Composición Integral**, Mauro De María (2015) — `Composicion integral.pdf`.
 - Verificación cruzada de fórmulas: totalguitarist.com, premierguitar.com, muted.io.
-

@@ -78,7 +78,7 @@ test('the fretboard shows every position of the scale on one continuous neck', (
   assert.ok($$('.fret-svg .note[data-midi="40"]').length >= 1, 'position 1 circles the open low E string');
   assert.equal($$('.fret-svg .pos-window').length, 1, 'the selected position is lit');
   assert.match(doc.querySelector('#formula').textContent, /grados: 1 2 3 4 5 6 7/);
-  assert.match(doc.querySelector('#formula').textContent, /Intervalos: TTSTTT/, 'T = tono, S = semitono');
+  assert.match(doc.querySelector('#formula').textContent, /Intervalos: T T S T T T S/, 'T = tono, S = semitono; el último paso cierra la octava');
   assert.equal($$('#posSelect option').length, 7, 'one option per position');
   assert.equal(doc.querySelector('#posSelect').value, '0');
   assert.match($$('#posSelect option')[0].textContent, /^1 - E$/, 'option shows number and anchor note only');
@@ -229,4 +229,3 @@ test('metronome and backing start and stop the clock cleanly', async () => {
   fire(backing);
   await delay(30);
 });
-
